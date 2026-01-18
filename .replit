@@ -37,3 +37,8 @@ author = "agent"
 task = "shell.exec"
 args = "npm run dev"
 waitForPort = 5000
+
+[userenv]
+
+[userenv.shared]
+RESEND_API_KEY = "re_D5MxHDw8_711JfMb2wxFJwvYunTrK1ie8"
