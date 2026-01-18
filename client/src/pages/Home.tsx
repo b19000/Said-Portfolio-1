@@ -97,16 +97,11 @@ export default function Home() {
             <div className="absolute -inset-4 bg-gradient-to-r from-primary/20 to-purple-500/20 rounded-2xl blur-xl opacity-50 group-hover:opacity-100 transition duration-1000"></div>
             {/* Replace with actual image later */}
             <div className="relative aspect-[4/5] bg-muted rounded-2xl overflow-hidden shadow-2xl">
-              {/* Using a placeholder from Unsplash - Professional portrait or workspace */}
-              {/* Professional workspace minimalist clean desk setup */}
               <img 
-                src="https://images.unsplash.com/photo-1497215728101-856f4ea42174?w=800&q=80" 
-                alt="Workspace" 
+                src="/said-profile.jpg" 
+                alt="Said Boulaouad" 
                 className="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-500"
               />
-              <div className="absolute inset-0 flex items-center justify-center bg-black/20 text-white font-medium opacity-0 group-hover:opacity-100 transition-opacity">
-                Profile Image Placeholder
-              </div>
             </div>
           </div>
           
