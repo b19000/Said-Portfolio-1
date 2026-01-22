@@ -1,8 +1,10 @@
 import { db } from "./db";
-import { messages, type InsertMessage, type Message } from "@shared/schema";
+import { messages, projects, type InsertMessage, type Message, type InsertProject, type Project } from "@shared/schema";
 
 export interface IStorage {
   createMessage(message: InsertMessage): Promise<Message>;
+  getProjects(): Promise<Project[]>;
+  createProject(project: InsertProject): Promise<Project>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -12,6 +14,18 @@ export class DatabaseStorage implements IStorage {
       .values(insertMessage)
       .returning();
     return message;
+  }
+
+  async getProjects(): Promise<Project[]> {
+    return await db.select().from(projects);
+  }
+
+  async createProject(insertProject: InsertProject): Promise<Project> {
+    const [project] = await db
+      .insert(projects)
+      .values(insertProject)
+      .returning();
+    return project;
   }
 }
 

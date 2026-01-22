@@ -45,5 +45,44 @@ export async function registerRoutes(
     }
   });
 
+  app.get(api.projects.list.path, async (_req, res) => {
+    const projects = await storage.getProjects();
+    res.json(projects);
+  });
+
+  async function seedProjects() {
+    const existing = await storage.getProjects();
+    if (existing.length === 0) {
+      const demoProjects = [
+        {
+          title: "Modern E-commerce",
+          description: "A high-performance online store with a minimalist design.",
+          image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&q=80",
+          category: "Web Development",
+          link: "#"
+        },
+        {
+          title: "Brand Identity",
+          description: "Complete visual branding for a sustainable fashion label.",
+          image: "https://images.unsplash.com/photo-1523289338742-9fe5386862ad?w=800&q=80",
+          category: "Graphic Design",
+          link: "#"
+        },
+        {
+          title: "Mobile App UI",
+          description: "Intuitive user interface for a fitness tracking application.",
+          image: "https://images.unsplash.com/photo-1512428559087-560fa5ceab42?w=800&q=80",
+          category: "UI/UX Design",
+          link: "#"
+        }
+      ];
+      for (const p of demoProjects) {
+        await storage.createProject(p);
+      }
+    }
+  }
+
+  seedProjects().catch(console.error);
+
   return httpServer;
 }

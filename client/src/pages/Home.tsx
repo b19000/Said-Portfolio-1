@@ -2,9 +2,10 @@ import { motion } from "framer-motion";
 import { Link as ScrollLink } from "react-scroll";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { ArrowRight, Code, Palette, Smartphone, Mail, Globe } from "lucide-react";
+import { ArrowRight, Code, Palette, Smartphone, Mail, Globe, ExternalLink } from "lucide-react";
 import { useContact } from "@/hooks/use-contact";
-import { api, type MessageInput } from "@shared/routes";
+import { useQuery } from "@tanstack/react-query";
+import { api, type MessageInput, type Project } from "@shared/routes";
 
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
@@ -24,6 +25,10 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
 export default function Home() {
   const contactMutation = useContact();
+  
+  const { data: projects } = useQuery<Project[]>({
+    queryKey: ["/api/projects"],
+  });
   
   const form = useForm<MessageInput>({
     resolver: zodResolver(api.contact.create.input),
@@ -129,6 +134,53 @@ export default function Home() {
               </div>
             </div>
           </div>
+        </div>
+      </Section>
+
+      {/* Projects Section */}
+      <Section id="projects" className="bg-secondary/10">
+        <div className="text-center max-w-2xl mx-auto mb-16">
+          <h2 className="text-3xl md:text-4xl font-bold mb-4">My Projects</h2>
+          <p className="text-muted-foreground">
+            A showcase of my latest work across design and engineering.
+          </p>
+        </div>
+
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {projects?.map((project: Project) => (
+            <motion.div
+              key={project.id}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5 }}
+              viewport={{ once: true }}
+            >
+              <Card className="overflow-hidden group hover:border-primary/50 transition-all duration-300">
+                <div className="aspect-video relative overflow-hidden">
+                  <img 
+                    src={project.image} 
+                    alt={project.title}
+                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                  />
+                  <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                    <Button variant="secondary" size="sm" asChild>
+                      <a href={project.link || "#"} target="_blank" rel="noopener noreferrer">
+                        <ExternalLink className="w-4 h-4 mr-2" />
+                        View Project
+                      </a>
+                    </Button>
+                  </div>
+                </div>
+                <CardContent className="pt-6">
+                  <span className="text-xs font-medium uppercase tracking-wider text-primary mb-2 block">
+                    {project.category}
+                  </span>
+                  <h3 className="text-xl font-bold mb-2">{project.title}</h3>
+                  <p className="text-muted-foreground text-sm">{project.description}</p>
+                </CardContent>
+              </Card>
+            </motion.div>
+          ))}
         </div>
       </Section>
 
