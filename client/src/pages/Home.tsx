@@ -98,16 +98,29 @@ export default function Home() {
       {/* About Section */}
       <Section id="about" className="bg-secondary/30">
         <div className="grid md:grid-cols-2 gap-12 items-center">
-          <div className="relative group">
+          <div className="relative group perspective-1000">
             <div className="absolute -inset-4 bg-gradient-to-r from-primary/20 to-purple-500/20 rounded-2xl blur-xl opacity-50 group-hover:opacity-100 transition duration-1000"></div>
             <div className="relative aspect-[4/5] bg-muted rounded-2xl overflow-hidden shadow-2xl">
-              <div className="grid grid-cols-2 grid-rows-4 h-full gap-1">
+              <div className="relative h-full w-full">
                 {[1, 2, 3, 4, 5, 6, 7, 8].map((i) => (
-                  <img
+                  <motion.img
                     key={i}
                     src={`/projects/project${i}.jpg`}
                     alt={`Project ${i}`}
-                    className="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-500 hover:scale-105"
+                    initial={{ scale: 1, x: 0, y: 0, rotate: 0 }}
+                    whileHover={{ 
+                      scale: 1.2, 
+                      zIndex: 50,
+                      x: (i % 2 === 0 ? 1 : -1) * (i * 20),
+                      y: (i > 4 ? 1 : -1) * (Math.abs(4 - i) * 20),
+                      rotate: (i % 2 === 0 ? 5 : -5),
+                      transition: { type: "spring", stiffness: 300, damping: 20 }
+                    }}
+                    className="absolute inset-0 w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-500 shadow-xl cursor-pointer border-2 border-background/20"
+                    style={{ 
+                      zIndex: 10 - i,
+                      transformOrigin: "center center"
+                    }}
                   />
                 ))}
               </div>
