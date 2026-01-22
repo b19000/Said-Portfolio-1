@@ -1,11 +1,12 @@
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import { Link as ScrollLink } from "react-scroll";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { ArrowRight, Code, Palette, Smartphone, Mail, Globe, ExternalLink } from "lucide-react";
+import { ArrowRight, Code, Palette, Smartphone, Mail, Globe, ExternalLink, ChevronLeft, ChevronRight } from "lucide-react";
 import { useContact } from "@/hooks/use-contact";
 import { useQuery } from "@tanstack/react-query";
 import { api, type MessageInput, type Project } from "@shared/routes";
+import { useState } from "react";
 
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
@@ -25,10 +26,20 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
 export default function Home() {
   const contactMutation = useContact();
+  const [currentProjectIndex, setCurrentProjectIndex] = useState(0);
+  const totalProjects = 8;
   
   const { data: projects } = useQuery<Project[]>({
     queryKey: ["/api/projects"],
   });
+
+  const nextProject = () => {
+    setCurrentProjectIndex((prev) => (prev + 1) % totalProjects);
+  };
+
+  const prevProject = () => {
+    setCurrentProjectIndex((prev) => (prev - 1 + totalProjects) % totalProjects);
+  };
   
   const form = useForm<MessageInput>({
     resolver: zodResolver(api.contact.create.input),
@@ -102,27 +113,54 @@ export default function Home() {
             <div className="absolute -inset-4 bg-gradient-to-r from-primary/20 to-purple-500/20 rounded-2xl blur-xl opacity-50 group-hover:opacity-100 transition duration-1000"></div>
             <div className="relative aspect-[4/5] bg-muted rounded-2xl overflow-hidden shadow-2xl">
               <div className="relative h-full w-full">
-                {[1, 2, 3, 4, 5, 6, 7, 8].map((i) => (
-                  <motion.img
-                    key={i}
-                    src={`/projects/project${i}.jpg`}
-                    alt={`Project ${i}`}
-                    initial={{ scale: 1, x: 0, y: 0, rotate: 0 }}
-                    whileHover={{ 
-                      scale: 1.2, 
-                      zIndex: 50,
-                      x: (i % 2 === 0 ? 1 : -1) * (i * 20),
-                      y: (i > 4 ? 1 : -1) * (Math.abs(4 - i) * 20),
-                      rotate: (i % 2 === 0 ? 5 : -5),
-                      transition: { type: "spring", stiffness: 300, damping: 20 }
-                    }}
-                    className="absolute inset-0 w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-500 shadow-xl cursor-pointer border-2 border-background/20"
-                    style={{ 
-                      zIndex: 10 - i,
-                      transformOrigin: "center center"
-                    }}
-                  />
-                ))}
+                <AnimatePresence mode="popLayout">
+                  {[1, 2, 3, 4, 5, 6, 7, 8].map((i, idx) => {
+                    const isCurrent = idx === currentProjectIndex;
+                    return (
+                      <motion.img
+                        key={i}
+                        src={`/projects/project${i}.jpg`}
+                        alt={`Project ${i}`}
+                        initial={{ opacity: isCurrent ? 1 : 0, scale: isCurrent ? 1 : 0.8, x: 0 }}
+                        animate={{ 
+                          opacity: isCurrent ? 1 : 0.2, 
+                          scale: isCurrent ? 1 : 0.9,
+                          x: isCurrent ? 0 : (idx < currentProjectIndex ? -100 : 100),
+                          zIndex: isCurrent ? 40 : 10 - Math.abs(idx - currentProjectIndex)
+                        }}
+                        exit={{ opacity: 0, scale: 0.8 }}
+                        whileHover={isCurrent ? { 
+                          scale: 1.1, 
+                          transition: { type: "spring", stiffness: 300, damping: 20 }
+                        } : {}}
+                        className={`absolute inset-0 w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-500 shadow-xl border-2 border-background/20 ${isCurrent ? 'cursor-pointer' : 'pointer-events-none'}`}
+                        style={{ 
+                          transformOrigin: "center center"
+                        }}
+                      />
+                    );
+                  })}
+                </AnimatePresence>
+                
+                {/* Navigation Buttons */}
+                <div className="absolute inset-x-0 bottom-6 flex justify-center gap-4 z-50">
+                  <Button 
+                    size="icon" 
+                    variant="secondary" 
+                    className="rounded-full shadow-lg hover:scale-110 transition-transform"
+                    onClick={prevProject}
+                  >
+                    <ChevronLeft className="w-6 h-6" />
+                  </Button>
+                  <Button 
+                    size="icon" 
+                    variant="secondary" 
+                    className="rounded-full shadow-lg hover:scale-110 transition-transform"
+                    onClick={nextProject}
+                  >
+                    <ChevronRight className="w-6 h-6" />
+                  </Button>
+                </div>
               </div>
             </div>
           </div>
