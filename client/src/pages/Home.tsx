@@ -232,18 +232,22 @@ export default function Home() {
           <div>
             <h2 className="text-3xl md:text-4xl font-bold mb-6">Let's work together</h2>
             <p className="text-primary-foreground/70 mb-8 text-lg">
-              Have a project in mind? I'd love to hear about it. Send me a message 
-              and I'll get back to you as soon as possible.
+              Have a project in mind? I'd love to hear about it. Click the email icon below 
+              to send me a message directly.
             </p>
             
             <div className="space-y-6">
-              <div className="flex items-center gap-4">
-                <div className="w-12 h-12 rounded-full bg-primary-foreground/10 flex items-center justify-center">
-                  <Mail className="w-5 h-5" />
-                </div>
+              <div className="flex items-center gap-4 group">
+                <a 
+                  href="mailto:sbld2445@gmail.com" 
+                  className="w-16 h-16 rounded-full bg-primary-foreground/10 flex items-center justify-center hover:bg-primary-foreground/20 transition-all duration-300 hover:scale-110 active:scale-95"
+                  title="Send me an email"
+                >
+                  <Mail className="w-8 h-8 text-white" />
+                </a>
                 <div>
-                  <div className="font-medium">Email</div>
-                  <a href="mailto:sbld2445@gmail.com" className="text-primary-foreground/70 hover:text-white transition-colors">
+                  <div className="font-medium text-xl">Email Me</div>
+                  <a href="mailto:sbld2445@gmail.com" className="text-primary-foreground/70 hover:text-white transition-colors text-lg">
                     sbld2445@gmail.com
                   </a>
                 </div>
@@ -266,68 +270,6 @@ export default function Home() {
               </div>
             </div>
           </div>
-
-          <Card className="border-none shadow-xl bg-background text-foreground">
-            <CardHeader>
-              <CardTitle>Send a Message</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <Form {...form}>
-                <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
-                  <FormField
-                    control={form.control}
-                    name="name"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel>Name</FormLabel>
-                        <FormControl>
-                          <Input placeholder="John Doe" {...field} />
-                        </FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
-                  <FormField
-                    control={form.control}
-                    name="email"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel>Email</FormLabel>
-                        <FormControl>
-                          <Input placeholder="john@example.com" type="email" {...field} />
-                        </FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
-                  <FormField
-                    control={form.control}
-                    name="message"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel>Message</FormLabel>
-                        <FormControl>
-                          <Textarea 
-                            placeholder="Tell me about your project..." 
-                            className="min-h-[120px] resize-none" 
-                            {...field} 
-                          />
-                        </FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
-                  <Button 
-                    type="submit" 
-                    className="w-full" 
-                    disabled={contactMutation.isPending}
-                  >
-                    {contactMutation.isPending ? "Sending..." : "Send Message"}
-                  </Button>
-                </form>
-              </Form>
-            </CardContent>
-          </Card>
         </div>
       </Section>
 
