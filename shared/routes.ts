@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { insertMessageSchema, messages } from './schema';
+import { insertMessageSchema, messages, projects } from './schema';
 
 export const errorSchemas = {
   validation: z.object({

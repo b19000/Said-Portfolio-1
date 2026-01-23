@@ -5,7 +5,8 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { ArrowRight, Code, Palette, Smartphone, Mail, Globe, ExternalLink, ChevronLeft, ChevronRight } from "lucide-react";
 import { useContact } from "@/hooks/use-contact";
 import { useQuery } from "@tanstack/react-query";
-import { api, type MessageInput, type Project } from "@shared/routes";
+import { api, type MessageInput } from "@shared/routes";
+import { type Project } from "@shared/schema";
 import { useState } from "react";
 
 import { Navbar } from "@/components/Navbar";

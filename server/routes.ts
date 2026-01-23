@@ -25,7 +25,7 @@ export async function registerRoutes(
             to: "sbld2445@gmail.com",
             subject: `New Message from ${input.name}`,
             text: `Name: ${input.name}\nEmail: ${input.email}\n\nMessage:\n${input.message}`,
-            reply_to: input.email,
+            replyTo: input.email,
           });
         } catch (emailError) {
           console.error("Failed to send email:", emailError);
